@@ -1,0 +1,48 @@
+# Research Survey Automation — Security & Privacy .gitignore
+
+# Google Apps Script / clasp local deployment bindings & OAuth tokens
+.clasp.json
+.clasp*.json
+.clasprc.json
+*.clasp.json
+
+# Environment variables, credentials, keys & secrets
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+token*.json
+
+# Real respondent datasets & local exports (never commit survey responses!)
+data/
+raw_data/
+exports/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.rds
+*.parquet
+
+# Allow only explicitly reviewed synthetic JSON fixtures in tests/fixtures/
+!tests/fixtures/synthetic_*.json
+
+# Local logs, backups, OS & IDE artifacts
+*.log
+backup*/
+scratch/
+tmp/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

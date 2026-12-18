@@ -1,0 +1,21 @@
+{
+  "description": "100% data respons sintetis fiktif untuk Survei Kepuasan Layanan Komunitas (BUKAN data nyata)",
+  "surveyId": "COMM_SVC_DEMO_ID",
+  "responses": [
+    {
+      "responseId": "DEMO-ID-001",
+      "timestamp": "2026-12-17T01:00:00.000Z",
+      "answers": {
+        "SETUJU": "Ya, bersedia", "GERBANG_USIA": "Ya, 18 tahun atau lebih", "USIA": "64",
+        "KEPUASAN_ANTRIAN": "4", "KEPUASAN_INFO": "3", "KEPUASAN_RUANG": "4",
+        "ADA_KENDALA": "Ya", "JENIS_KENDALA": ["Waktu tunggu lama"],
+        "MODA_ISI": "Dibantu keluarga/pendamping", "SUMBER_TAUTAN": "QR Code di papan pengumuman"
+      }
+    },
+    {
+      "responseId": "DEMO-ID-002",
+      "timestamp": "2026-12-17T01:06:00.000Z",
+      "answers": { "SETUJU": "Tidak bersedia" }
+    }
+  ]
+}

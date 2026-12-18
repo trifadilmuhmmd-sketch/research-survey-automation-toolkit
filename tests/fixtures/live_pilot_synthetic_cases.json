@@ -1,0 +1,93 @@
+{
+  "notice": "100% SYNTHETIC TEST DATA FOR SANDBOX LIVE PILOT ONLY. NOT REAL RESPONDENT DATA.",
+  "version": "0.1.0",
+  "en": {
+    "surveyId": "CAMPUS_LIB_DEMO",
+    "cases": [
+      {
+        "caseId": "LIVE-EN-01-COMPLETE",
+        "expectedOutcome": "PILOT_EXCLUDED (would be VALID_COMPLETE in MAIN)",
+        "answers": {
+          "CONSENT": "Yes, I agree",
+          "AGE_GATE": "Yes, 18 or older",
+          "AGE_YRS": "23",
+          "SAT_SPACE": "4",
+          "SAT_CATALOG": "5",
+          "SAT_WIFI": "4",
+          "ROLE": "Undergraduate",
+          "USED_ASSIST": "Yes",
+          "ASSIST_TOPICS": ["Finding books", "Citation tools"],
+          "SUGGESTION": "Extend evening study hours during finals.",
+          "CHANNEL": "Library desk QR code"
+        }
+      },
+      {
+        "caseId": "LIVE-EN-02-PARTIAL-SKIP",
+        "expectedOutcome": "PILOT_EXCLUDED (optional SAT_CATALOG/SAT_WIFI skipped -> -99)",
+        "answers": {
+          "CONSENT": "Yes, I agree",
+          "AGE_GATE": "Yes, 18 or older",
+          "AGE_YRS": "29",
+          "SAT_SPACE": "3",
+          "ROLE": "Prefer not to say",
+          "USED_ASSIST": "No"
+        }
+      },
+      {
+        "caseId": "LIVE-EN-03-DECLINE-CONSENT",
+        "expectedOutcome": "Branches immediately to SUBMIT on SEC_CONSENT",
+        "answers": {
+          "CONSENT": "No, I do not agree"
+        }
+      },
+      {
+        "caseId": "LIVE-EN-04-UNDER-18",
+        "expectedOutcome": "Branches immediately to SUBMIT on SEC_AGE_GATE",
+        "answers": {
+          "CONSENT": "Yes, I agree",
+          "AGE_GATE": "No, under 18"
+        }
+      },
+      {
+        "caseId": "LIVE-EN-05-FORMULA-INJECTION-AND-CONFLICT",
+        "expectedOutcome": "Formula neutralized in RAW/CLEAN; exclusive checkbox conflict flagged",
+        "answers": {
+          "CONSENT": "Yes, I agree",
+          "AGE_GATE": "Yes, 18 or older",
+          "AGE_YRS": "31",
+          "USED_ASSIST": "Yes",
+          "ASSIST_TOPICS": ["Finding books", "None of the above"],
+          "SUGGESTION": "=1+1"
+        }
+      }
+    ]
+  },
+  "id": {
+    "surveyId": "COMM_SVC_DEMO_ID",
+    "cases": [
+      {
+        "caseId": "LIVE-ID-01-COMPLETE",
+        "expectedOutcome": "PILOT_EXCLUDED (valid complete ID semicolon locale)",
+        "answers": {
+          "SETUJU": "Ya, bersedia",
+          "GERBANG_USIA": "Ya, 18 tahun atau lebih",
+          "USIA": "62",
+          "KEPUASAN_ANTRIAN": "4",
+          "KEPUASAN_INFO": "4",
+          "KEPUASAN_RUANG": "5",
+          "ADA_KENDALA": "Ya",
+          "JENIS_KENDALA": ["Waktu tunggu lama"],
+          "MODA_ISI": "Mengisi sendiri di HP",
+          "SUMBER_TAUTAN": "QR Code di papan pengumuman"
+        }
+      },
+      {
+        "caseId": "LIVE-ID-02-DECLINE-CONSENT",
+        "expectedOutcome": "Branches immediately to SUBMIT on SEC_SETUJU",
+        "answers": {
+          "SETUJU": "Tidak bersedia"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "100% synthetic test responses for Campus Library and Service Survey (NOT real user data)",
+  "surveyId": "CAMPUS_LIB_DEMO",
+  "responses": [
+    {
+      "responseId": "DEMO-EN-001",
+      "timestamp": "2026-12-17T08:00:00.000Z",
+      "answers": {
+        "CONSENT": "Yes, I agree", "AGE_GATE": "Yes, 18 or older", "AGE_YRS": "21",
+        "SAT_SPACE": "4", "SAT_CATALOG": "5", "SAT_WIFI": "3",
+        "ROLE": "Undergraduate", "USED_ASSIST": "Yes", "ASSIST_TOPICS": ["Finding books", "Citation tools"],
+        "SUGGESTION": "Add more power outlets on floor 2", "CHANNEL": "Library desk QR code"
+      }
+    },
+    {
+      "responseId": "DEMO-EN-002",
+      "timestamp": "2026-12-17T08:05:00.000Z",
+      "answers": { "CONSENT": "No, I do not agree" }
+    },
+    {
+      "responseId": "DEMO-EN-003",
+      "timestamp": "2026-12-17T08:10:00.000Z",
+      "answers": { "CONSENT": "Yes, I agree", "AGE_GATE": "No, under 18" }
+    }
+  ]
+}

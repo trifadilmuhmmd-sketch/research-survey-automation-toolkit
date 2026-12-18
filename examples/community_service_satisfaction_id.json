@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "metadata": {
+    "surveyId": "COMM_SVC_DEMO_ID",
+    "instrumentVersion": "1.0.0",
+    "title": "Survei Kepuasan Layanan Komunitas (Contoh Sintetis)",
+    "description": "Kuesioner contoh sintetis sepenuhnya fiktif untuk menguji Research Survey Automation dalam Bahasa Indonesia mengenai kemudahan layanan balai warga, kejelasan informasi, dan kenyamanan ruang tunggu. Pengisian bersifat sukarela dan anonim.",
+    "defaultLocale": "id",
+    "timezone": "Asia/Jakarta",
+    "formulaSeparator": ";",
+    "privacyDefaults": {
+      "collectEmail": false,
+      "requireLogin": false,
+      "isQuiz": false,
+      "shuffleQuestions": false,
+      "allowResponseEdits": false,
+      "publishSummary": false,
+      "startUnpublished": true
+    }
+  },
+  "stages": {
+    "defaultStage": "PILOT",
+    "allowedStages": ["PILOT", "MAIN"],
+    "propertyNamespacePrefix": "RSA_",
+    "excludePilotFromMainQuota": true
+  },
+  "i18n": {
+    "supportedLocales": ["id"],
+    "labels": {
+      "submit": "KIRIM",
+      "consentDeclined": "Terima kasih atas waktu Anda."
+    }
+  },
+  "missingValuePolicy": {
+    "allowOptionalSkipWithoutReason": true,
+    "categories": [
+      { "code": "NOT_ASKED_BRANCH", "numericCode": -98, "description": "Tidak ditanyakan karena aturan percabangan" },
+      { "code": "SKIPPED_UNKNOWN_REASON", "numericCode": -99, "description": "Pertanyaan opsional dibiarkan kosong oleh responden" },
+      { "code": "TIDAK_INGIN_MENJAWAB", "numericCode": -96, "description": "Responden memilih tidak ingin menjawab" },
+      { "code": "TIDAK_BERLAKU", "numericCode": -95, "description": "Responden memilih tidak berlaku" }
+    ]
+  },
+  "respondentCategories": [
+    { "categoryId": "WARGA_SENIOR", "label": "Warga Senior (>= 60 th)", "rule": "USIA >= 60", "countInUniqueTarget": true },
+    { "categoryId": "WARGA_UMUM", "label": "Warga Dewasa (18-59 th)", "rule": "USIA >= 18 && USIA < 60", "countInUniqueTarget": false }
+  ],
+  "quotaMonitoring": {
+    "enabled": true,
+    "mode": "DYNAMIC_MAJORITY",
+    "baselineTotal": 0,
+    "baselineTarget": 0,
+    "targetMin": 40,
+    "targetMax": 60,
+    "comparisonCapWarning": 20
+  },
+  "duplicateDetection": {
+    "exactByFormResponseId": true,
+    "softWindowMinutes": 3,
+    "autoDeleteSoftDuplicates": false,
+    "fingerprintFields": ["USIA", "KEPUASAN_ANTRIAN", "KEPUASAN_INFO", "KEPUASAN_RUANG"]
+  },
+  "sections": [
+    {
+      "sectionId": "SEC_SETUJU",
+      "title": "Persetujuan Partisipasi",
+      "defaultNext": "SUBMIT",
+      "questions": [
+        {
+          "fieldCode": "SETUJU",
+          "type": "MULTIPLE_CHOICE",
+          "role": "CONSENT",
+          "title": "Apakah Anda bersedia mengikuti survei contoh layanan komunitas ini secara sukarela?",
+          "required": true,
+          "options": ["Ya, bersedia", "Tidak bersedia"],
+          "branches": { "Ya, bersedia": "SEC_GERBANG_USIA", "Tidak bersedia": "SUBMIT" }
+        }
+      ]
+    },
+    {
+      "sectionId": "SEC_GERBANG_USIA",
+      "title": "Konfirmasi Usia",
+      "defaultNext": "SUBMIT",
+      "questions": [
+        {
+          "fieldCode": "GERBANG_USIA",
+          "type": "MULTIPLE_CHOICE",
+          "role": "SCREENING",
+          "title": "Apakah usia Anda saat ini sudah 18 tahun atau lebih?",
+          "required": true,
+          "options": ["Ya, 18 tahun atau lebih", "Belum (di bawah 18 tahun)"],
+          "branches": { "Ya, 18 tahun atau lebih": "SEC_PENILAIAN", "Belum (di bawah 18 tahun)": "SUBMIT" }
+        }
+      ]
+    },
+    {
+      "sectionId": "SEC_PENILAIAN",
+      "title": "Penilaian Layanan Komunitas",
+      "description": "Skala 1 (Sangat Kurang) sampai 5 (Sangat Baik). Biarkan kosong bila tidak mengalami.",
+      "defaultNext": "SEC_KENDALA",
+      "questions": [
+        {
+          "fieldCode": "USIA",
+          "type": "TEXT",
+          "role": "SCREENING",
+          "title": "Berapa usia Anda saat ini (dalam tahun penuh)?",
+          "required": true,
+          "validation": { "kind": "INTEGER_RANGE", "min": 18, "max": 120, "errorText": "Masukkan angka bulat 18 sampai 120." }
+        },
+        {
+          "fieldCode": "KEPUASAN_ANTRIAN",
+          "type": "SCALE",
+          "role": "CORE_ITEM",
+          "title": "Bagaimana kejelasan alur antrian pada layanan balai warga?",
+          "required": false,
+          "scaleBounds": { "min": 1, "max": 5, "minLabel": "Sangat Kurang", "maxLabel": "Sangat Baik" }
+        },
+        {
+          "fieldCode": "KEPUASAN_INFO",
+          "type": "SCALE",
+          "role": "CORE_ITEM",
+          "title": "Bagaimana kemudahan memperoleh informasi persyaratan layanan?",
+          "required": false,
+          "scaleBounds": { "min": 1, "max": 5, "minLabel": "Sangat Kurang", "maxLabel": "Sangat Baik" }
+        },
+        {
+          "fieldCode": "KEPUASAN_RUANG",
+          "type": "SCALE",
+          "role": "CORE_ITEM",
+          "title": "Bagaimana kenyamanan tempat duduk di ruang tunggu layanan?",
+          "required": false,
+          "scaleBounds": { "min": 1, "max": 5, "minLabel": "Sangat Kurang", "maxLabel": "Sangat Baik" }
+        }
+      ]
+    },
+    {
+      "sectionId": "SEC_KENDALA",
+      "title": "Pengalaman Kendala",
+      "defaultNext": "SEC_PENUTUP",
+      "questions": [
+        {
+          "fieldCode": "ADA_KENDALA",
+          "type": "MULTIPLE_CHOICE",
+          "role": "EXPERIENCE",
+          "title": "Apakah Anda mengalami kendala saat mengurus layanan pada kunjungan terakhir?",
+          "required": false,
+          "options": ["Ya", "Tidak", "Tidak ingat"],
+          "branches": { "Ya": "SEC_RINCIAN_KENDALA", "Tidak": "SEC_PENUTUP", "Tidak ingat": "SEC_PENUTUP" }
+        }
+      ]
+    },
+    {
+      "sectionId": "SEC_RINCIAN_KENDALA",
+      "title": "Rincian Kendala",
+      "defaultNext": "SEC_PENUTUP",
+      "questions": [
+        {
+          "fieldCode": "JENIS_KENDALA",
+          "type": "CHECKBOX",
+          "role": "EXPERIENCE",
+          "title": "Kendala apa yang Anda alami?",
+          "required": false,
+          "options": ["Waktu tunggu lama", "Petunjuk kurang jelas", "Kursi tunggu terbatas", "Tidak ada kendala"],
+          "exclusiveOptions": ["Tidak ada kendala"],
+          "allowOther": true
+        }
+      ]
+    },
+    {
+      "sectionId": "SEC_PENUTUP",
+      "title": "Penutup & Kanal Distribusi",
+      "defaultNext": "SUBMIT",
+      "questions": [
+        {
+          "fieldCode": "MODA_ISI",
+          "type": "MULTIPLE_CHOICE",
+          "role": "METADATA",
+          "title": "Bagaimana cara Anda mengisi survei ini?",
+          "required": false,
+          "options": ["Mengisi sendiri di HP", "Dibantu keluarga/pendamping"]
+        },
+        {
+          "fieldCode": "SUMBER_TAUTAN",
+          "type": "MULTIPLE_CHOICE",
+          "role": "METADATA",
+          "title": "Dari mana Anda memperoleh tautan survei ini?",
+          "required": false,
+          "options": ["Pesan WhatsApp", "QR Code di papan pengumuman", "Lainnya"]
+        }
+      ]
+    }
+  ]
+}

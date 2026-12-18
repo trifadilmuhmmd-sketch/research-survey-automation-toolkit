@@ -1,0 +1,39 @@
+name: Offline CI & Privacy Guardrail
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-offline:
+    name: Test & Privacy Scan (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Rebuild GAS sandbox bundle
+        run: node scripts/build_gas_bundle.js
+
+      - name: Run Core Engine & Integration test suite
+        run: node tests/run_all_tests.js
+
+      - name: Run SurveySchema v1.0 foundation validator
+        run: node scripts/validate_schema_foundation.js
+
+      - name: Run Privacy & Secret Guardrail Scanner
+        run: node scripts/scan_privacy.js
